@@ -11,6 +11,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&family=JetBrains+Mono:wght@700;900&display=swap" rel="stylesheet">
   
+    <link rel="icon" type="image/png" href="assets/images/mascot.png">
+  <meta property="og:title" content="Math Racer — Speedway Comparison Arena">
+  <meta property="og:description" content="Race through the correct comparison gates and master inequalities and place values.">
+  <meta property="og:image" content="assets/images/racer_thumb.jpg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -84,6 +88,7 @@
 
       <!-- MICRO-EXPLANATION HINT BANNER -->
       <aside id="hint-banner" class="arcade-toast hidden" role="alert">
+        <img src="assets/images/mascot.png" alt="Math Explorer" class="toast-mascot">
         <div class="toast-accent-bar"></div>
         <div class="toast-body">
           <div class="toast-title">SPEEDWAY DRIVING HINT</div>
@@ -94,6 +99,15 @@
       <!-- START SCREEN OVERLAY -->
       <div id="start-screen" class="overlay-screen active">
         <div class="arcade-modal">
+          <div class="start-hero-banner">
+            <div class="start-hero-frame">
+              <img src="assets/images/racer_thumb.jpg" alt="Math Racer — Speedway Comparison Arena" class="start-hero-img">
+            </div>
+            <div class="start-mascot-badge" aria-hidden="true">
+              <img src="assets/images/mascot.png" alt="">
+            </div>
+          </div>
+
           <div class="modal-arcade-header">
             <span class="arcade-badge badge-gold">GRAND PRIX SPEEDWAY</span>
           </div>
@@ -125,7 +139,10 @@
             <span class="arcade-badge">HOW TO RACE</span>
           </div>
           
-          <h2 class="modal-heading">SPEEDWAY RULES</h2>
+          <div class="modal-mascot-header">
+            <img src="assets/images/mascot.png" alt="Math Explorer" class="modal-mascot-mini">
+            <h2 class="modal-heading">SPEEDWAY RULES</h2>
+          </div>
 
           <div class="instruction-cards-grid">
             <div class="inst-card">
@@ -157,6 +174,10 @@
         <div class="arcade-modal">
           <div class="modal-arcade-header">
             <span id="game-over-badge" class="arcade-badge badge-gold">GRAND PRIX FINISHED</span>
+          </div>
+
+          <div class="gameover-mascot-wrap">
+            <img src="assets/images/mascot.png" alt="Math Explorer" class="gameover-mascot">
           </div>
 
           <h2 id="game-over-title" class="arcade-title title-sm">PODIUM FINISH!</h2>
