@@ -707,102 +707,163 @@ canvas {
 
 /* === ARCADE UI & ASSET ENHANCEMENT PACK === */
 :root {
-  --theme-accent: #fb923c;
-  --theme-glow: rgba(251, 146, 60, 0.38);
   --game-bg-art: url('assets/images/racer_thumb.jpg');
 }
 
-/* 1. HUD & Mission Billboard Polish */
+html, body, #game-container {
+  background: #1c1917 !important;
+}
+
+/* 1. Bespoke World HUD & Billboard */
 .hud-panel {
-  background: linear-gradient(180deg, rgba(18, 34, 68, 0.96) 0%, rgba(11, 22, 46, 0.98) 100%) !important;
-  border-bottom: 2px solid color-mix(in srgb, var(--theme-accent) 45%, #1e3a6a) !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  position: relative;
+  background: linear-gradient(180deg, #292524 0%, #1c1917 100%) !important;
+  border-bottom: 3px solid #dc2626 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14) !important;
+  color: #ffffff !important;
+}
+
+.hud-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: repeating-linear-gradient(90deg, #ffffff 0 14px, #171717 14px 28px);
+  pointer-events: none;
 }
 
 .hud-box,
 .hud-stat-pill {
-  background: linear-gradient(180deg, rgba(22, 41, 80, 0.92), rgba(12, 25, 52, 0.96)) !important;
-  border: 1.5px solid rgba(148, 163, 184, 0.22) !important;
+  background: #171717 !important;
+  border: 2px solid #44403c !important;
   border-radius: 10px !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 3px 8px rgba(0, 0, 0, 0.32) !important;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.1) !important;
+}
+
+.hud-label {
+  color: #fca5a5 !important;
 }
 
 .hud-value {
+  color: #ffffff !important;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  text-shadow: none !important;
 }
 
 .combo-accent {
-  text-shadow: 0 0 12px rgba(251, 191, 36, 0.55);
+  color: #facc15 !important;
+  text-shadow: none !important;
 }
 
-.hud-icon-btn,
-.hud-btn {
+.hud-icon-btn {
+  background: #292524 !important;
+  border: 2px solid #57534e !important;
+  color: #ffffff !important;
   border-radius: 10px !important;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.2s ease, background 0.2s ease !important;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18) !important;
+  transition: transform 0.14s ease, filter 0.14s ease !important;
 }
 
-.hud-icon-btn:hover,
-.hud-btn:hover {
-  border-color: var(--theme-accent) !important;
-  box-shadow: 0 0 14px var(--theme-glow), 0 3px 0 rgba(0, 0, 0, 0.45) !important;
+.hud-icon-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
 }
 
 .arcade-billboard,
 .task-mission-bar {
-  background: linear-gradient(180deg, rgba(12, 26, 56, 0.96), rgba(8, 18, 40, 0.98)) !important;
-  border-bottom: 2px solid rgba(148, 163, 184, 0.18) !important;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%) !important;
+  border-bottom: 2.5px solid #dc2626 !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08) !important;
 }
 
 .billboard-badge,
 .mission-badge {
-  border-color: color-mix(in srgb, var(--theme-accent) 70%, #ffffff) !important;
-  box-shadow: 0 0 10px color-mix(in srgb, var(--theme-accent) 28%, transparent);
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  border: 1.5px solid #991b1b !important;
+  border-radius: 999px !important;
+  padding: 3px 10px !important;
 }
 
-/* 2. Start Screen Ambient Backdrop & Key Art Hero */
+.billboard-quota,
+.mission-status-pill {
+  background: #fef3c7 !important;
+  color: #92400e !important;
+  border: 1.5px solid #f59e0b !important;
+  border-radius: 999px !important;
+  padding: 3px 10px !important;
+}
+
+.billboard-main-text,
+.task-title {
+  color: #111827 !important;
+  text-shadow: none !important;
+}
+
+.billboard-sub-text,
+.task-subtext {
+  color: #475569 !important;
+}
+
+/* 2. Start Screen Key Art & Tactile World Modal */
+.overlay-screen {
+  background: rgba(23, 23, 23, 0.68) !important;
+  backdrop-filter: blur(5px) !important;
+}
+
 #start-screen.overlay-screen {
-  background: radial-gradient(circle at 50% 35%, rgba(15, 29, 56, 0.72) 0%, rgba(5, 10, 22, 0.94) 100%) !important;
   overflow: hidden;
 }
 
 #start-screen.overlay-screen::before {
   content: '';
   position: absolute;
-  inset: -24px;
+  inset: -20px;
   background-image: var(--game-bg-art);
   background-size: cover;
   background-position: center;
-  filter: blur(16px) saturate(1.15) brightness(0.45);
+  filter: blur(12px) saturate(1.15) brightness(0.88);
   transform: scale(1.06);
   z-index: 0;
   pointer-events: none;
 }
 
-#start-screen .arcade-modal {
+#start-screen.overlay-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(23, 23, 23, 0.68);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.overlay-screen .arcade-modal {
   position: relative;
   z-index: 1;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+  border: 4px solid #dc2626 !important;
+  border-radius: 24px !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.34), 0 6px 0 #dc2626 !important;
+  color: #111827 !important;
+  max-height: calc(100vh - 28px);
+  overflow-y: auto;
+  animation: modalPopIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#start-screen .arcade-modal {
   max-width: 560px !important;
   padding: 18px 24px 22px !important;
-  gap: 11px !important;
-  background: linear-gradient(180deg, rgba(16, 32, 66, 0.94) 0%, rgba(9, 19, 40, 0.98) 100%) !important;
-  border: 2px solid color-mix(in srgb, var(--theme-accent) 55%, #334155) !important;
-  border-radius: 22px !important;
-  box-shadow:
-    0 24px 54px rgba(0, 0, 0, 0.72),
-    0 0 34px var(--theme-glow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
-  animation: modalPopIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  gap: 10px !important;
 }
 
 .start-hero-banner {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 8.2;
-  max-height: 210px;
-  border-radius: 14px;
+  max-height: 205px;
+  border-radius: 16px;
   overflow: visible;
   margin-bottom: 2px;
 }
@@ -811,10 +872,10 @@ canvas {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 14px;
+  border-radius: 16px;
   overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+  border: 3px solid #dc2626;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
 }
 
 .start-hero-img {
@@ -822,31 +883,22 @@ canvas {
   height: 100%;
   object-fit: cover;
   display: block;
-  transform: scale(1.01);
-  transition: transform 0.5s ease;
+  transition: transform 0.45s ease;
 }
 
 .start-hero-banner:hover .start-hero-img {
-  transform: scale(1.05);
-}
-
-.start-hero-frame::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(9, 19, 40, 0.05) 35%, rgba(9, 19, 40, 0.62) 100%);
-  pointer-events: none;
+  transform: scale(1.04);
 }
 
 .start-mascot-badge {
   position: absolute;
   right: -10px;
   bottom: -16px;
-  width: 86px;
-  height: 86px;
+  width: 84px;
+  height: 84px;
   pointer-events: none;
   z-index: 3;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.6));
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.32));
   animation: mascotFloat 3.2s ease-in-out infinite;
 }
 
@@ -857,63 +909,68 @@ canvas {
   display: block;
 }
 
+.arcade-badge {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  border: 2px solid #991b1b !important;
+}
+
+.arcade-title {
+  color: #111827 !important;
+  text-shadow: 0 3px 0 #e2e8f0 !important;
+}
+
 #start-screen .arcade-title {
-  font-size: clamp(2rem, 4.5vw, 2.85rem) !important;
+  font-size: clamp(2rem, 4.4vw, 2.8rem) !important;
   margin-top: 2px;
 }
 
-#start-screen .arcade-desc {
-  font-size: 0.94rem !important;
+.title-pop {
+  color: #dc2626 !important;
+}
+
+.arcade-subtitle-pill {
+  background: #fee2e2 !important;
+  border: 2px solid #ef4444 !important;
+  color: #b91c1c !important;
+  border-radius: 999px !important;
+}
+
+.arcade-desc {
+  color: #475569 !important;
+  font-size: 0.95rem !important;
   line-height: 1.45 !important;
-  color: #cbd5e1 !important;
   max-width: 46ch;
 }
 
-/* 3. General Modal, Cards & Button Upgrades */
-.overlay-screen .arcade-modal {
-  background: linear-gradient(180deg, rgba(16, 32, 66, 0.95) 0%, rgba(9, 19, 40, 0.98) 100%) !important;
-  border: 2px solid color-mix(in srgb, var(--theme-accent) 45%, #334155) !important;
-  border-radius: 22px !important;
-  box-shadow:
-    0 22px 50px rgba(0, 0, 0, 0.72),
-    0 0 24px color-mix(in srgb, var(--theme-accent) 22%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
-  max-height: calc(100vh - 28px);
-  overflow-y: auto;
+.modal-heading {
+  color: #111827 !important;
+  text-shadow: none !important;
 }
 
+/* 3. Buttons, Cards & Scoreboard */
 .arcade-btn {
-  position: relative;
-  overflow: hidden;
-  border-radius: 13px !important;
-  letter-spacing: 0.5px;
-  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.18s ease !important;
+  border-radius: 14px !important;
+  border: none !important;
+  font-weight: 900 !important;
+  transition: transform 0.14s ease, filter 0.14s ease !important;
 }
 
 .arcade-btn.btn-primary {
-  box-shadow: 0 5px 0 #b45309, 0 10px 22px rgba(245, 158, 11, 0.35) !important;
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 5px 0 #991b1b, 0 8px 16px rgba(0, 0, 0, 0.2) !important;
 }
 
-.arcade-btn.btn-primary::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -60%;
-  width: 45%;
-  height: 100%;
-  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.32), transparent);
-  transform: skewX(-20deg);
-  transition: left 0.55s ease;
-  pointer-events: none;
-}
-
-.arcade-btn.btn-primary:hover::after {
-  left: 125%;
+.arcade-btn.btn-secondary {
+  background: linear-gradient(180deg, #475569 0%, #334155 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 5px 0 #1e293b, 0 8px 16px rgba(0, 0, 0, 0.16) !important;
 }
 
 .arcade-btn:hover {
   transform: translateY(-2px);
-  filter: brightness(1.06);
+  filter: brightness(1.05);
 }
 
 .arcade-btn:active {
@@ -921,31 +978,59 @@ canvas {
 }
 
 .inst-card {
-  background: linear-gradient(180deg, rgba(23, 44, 86, 0.86), rgba(13, 27, 56, 0.94)) !important;
-  border: 1.5px solid rgba(148, 163, 184, 0.22) !important;
+  background: #f8fafc !important;
+  border: 2px solid #cbd5e1 !important;
   border-radius: 14px !important;
-  transition: transform 0.18s ease, border-color 0.18s ease;
+  color: #334155 !important;
 }
 
-.inst-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--theme-accent) !important;
+.inst-card-title {
+  color: #b91c1c !important;
+}
+
+.inst-card p {
+  color: #334155 !important;
+}
+
+.inst-step-num {
+  background: #dc2626 !important;
+  color: #ffffff !important;
 }
 
 .stats-scoreboard .stat-cell {
-  background: linear-gradient(180deg, rgba(23, 44, 86, 0.8), rgba(12, 25, 52, 0.92)) !important;
-  border: 1.5px solid rgba(148, 163, 184, 0.2) !important;
+  background: #f8fafc !important;
+  border: 2px solid #cbd5e1 !important;
   border-radius: 12px !important;
+}
+
+.stat-label {
+  color: #b91c1c !important;
+}
+
+.stat-value {
+  color: #111827 !important;
 }
 
 /* 4. Mascot Coach in Hint Toast, How to Play, & Game Over */
 .arcade-toast {
-  background: linear-gradient(135deg, rgba(15, 29, 58, 0.96), rgba(10, 20, 42, 0.98)) !important;
-  border: 2px solid color-mix(in srgb, var(--arcade-gold, #f59e0b) 75%, #ffffff) !important;
+  background: #ffffff !important;
+  border: 3px solid #dc2626 !important;
   border-radius: 16px !important;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.62), 0 0 20px rgba(245, 158, 11, 0.22) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24) !important;
   padding: 10px 18px 10px 12px !important;
   overflow: visible !important;
+}
+
+.toast-accent-bar {
+  background: #dc2626 !important;
+}
+
+.toast-title {
+  color: #dc2626 !important;
+}
+
+.toast-text {
+  color: #111827 !important;
 }
 
 .toast-mascot {
@@ -954,7 +1039,7 @@ canvas {
   object-fit: contain;
   flex-shrink: 0;
   margin: -14px 2px -4px -2px;
-  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.28));
   animation: mascotFloat 2.8s ease-in-out infinite;
 }
 
@@ -969,7 +1054,7 @@ canvas {
   width: 52px;
   height: 52px;
   object-fit: contain;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.24));
 }
 
 .gameover-mascot-wrap {
@@ -982,20 +1067,30 @@ canvas {
   width: 84px;
   height: 84px;
   object-fit: contain;
-  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.28));
   animation: mascotCelebrate 2.2s ease-in-out infinite;
 }
 
-/* Animations */
+.countdown-modal {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+  border: 4px solid #dc2626 !important;
+  border-radius: 24px !important;
+  padding: 28px 44px !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28) !important;
+}
+
+.countdown-number {
+  color: #dc2626 !important;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.12) !important;
+}
+
+.countdown-label {
+  color: #111827 !important;
+}
+
 @keyframes modalPopIn {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @keyframes mascotFloat {
@@ -1008,43 +1103,36 @@ canvas {
   50% { transform: translateY(-8px) scale(1.05); }
 }
 
-/* Responsive compactness so Start Modal never clips */
 @media (max-height: 740px) {
-  .start-hero-banner {
-    max-height: 155px;
-  }
-  .start-mascot-badge {
-    width: 68px;
-    height: 68px;
-    bottom: -12px;
-  }
-  #start-screen .arcade-modal {
-    padding: 14px 20px 18px !important;
-    gap: 8px !important;
-  }
-  #start-screen .arcade-title {
-    font-size: 2.1rem !important;
-  }
-  .gameover-mascot {
-    width: 68px;
-    height: 68px;
-  }
+  .start-hero-banner { max-height: 150px; }
+  .start-mascot-badge { width: 66px; height: 66px; bottom: -12px; }
+  #start-screen .arcade-modal { padding: 14px 20px 18px !important; gap: 8px !important; }
+  #start-screen .arcade-title { font-size: 2.1rem !important; }
+  .gameover-mascot { width: 66px; height: 66px; }
 }
 
 @media (max-width: 560px) {
-  .start-hero-banner {
-    max-height: 145px;
-  }
-  .start-mascot-badge {
-    width: 62px;
-    height: 62px;
-    right: -4px;
-    bottom: -10px;
-  }
-  .toast-mascot {
-    width: 42px;
-    height: 42px;
-    margin-top: -10px;
-  }
+  .start-hero-banner { max-height: 140px; }
+  .start-mascot-badge { width: 60px; height: 60px; right: -4px; bottom: -10px; }
+  .toast-mascot { width: 42px; height: 42px; margin-top: -10px; }
 }
+
+/* Motorsport Steering Bar */
+.mobile-touch-bar {
+  background: #1c1917 !important;
+  border-top: 3px solid #dc2626 !important;
+}
+.touch-btn {
+  background: linear-gradient(180deg, #44403c, #292524) !important;
+  border: 2px solid #78716c !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 0 #0c0a09 !important;
+}
+.btn-center-lane {
+  background: linear-gradient(180deg, #ef4444, #dc2626) !important;
+  border-color: #f87171 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 0 #991b1b !important;
+}
+
 /* === END ARCADE UI & ASSET ENHANCEMENT PACK === */
