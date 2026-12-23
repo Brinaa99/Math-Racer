@@ -647,32 +647,20 @@
       ctx.translate(sx, sy);
     }
 
-    // 1. Cyber Night Speedway Atmosphere with City Skyline
-    const skyGrad = ctx.createLinearGradient(0, 0, 0, canvas.height * 0.4);
-    skyGrad.addColorStop(0, '#060c1a');
-    skyGrad.addColorStop(1, '#0f224a');
+    // 1. Daytime Grand Prix Circuit Atmosphere
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, canvas.height * 0.28);
+    skyGrad.addColorStop(0, '#38bdf8');
+    skyGrad.addColorStop(1, '#e0f2fe');
     ctx.fillStyle = skyGrad;
-    ctx.fillRect(0, 0, canvas.width, canvas.height * 0.4);
+    ctx.fillRect(0, 0, canvas.width, canvas.height * 0.28);
 
-    // City Skyline Silhouettes
-    ctx.fillStyle = '#0a1630';
-    const numBuildings = 14;
-    const bWidth = canvas.width / numBuildings;
-    for (let i = 0; i < numBuildings; i++) {
-      const bHeight = 35 + ((i * 37) % 55);
-      ctx.fillRect(i * bWidth, canvas.height * 0.35 - bHeight, bWidth - 2, bHeight);
-      
-      // Building windows
-      ctx.fillStyle = 'rgba(56, 189, 248, 0.2)';
-      for (let wy = canvas.height * 0.35 - bHeight + 6; wy < canvas.height * 0.35 - 8; wy += 12) {
-        ctx.fillRect(i * bWidth + 4, wy, bWidth - 10, 4);
-      }
-      ctx.fillStyle = '#0a1630';
+    // Trackside Lush Green Grass
+    ctx.fillStyle = '#16a34a';
+    ctx.fillRect(0, canvas.height * 0.22, canvas.width, canvas.height * 0.78);
+    ctx.fillStyle = '#15803d';
+    for (let y = -80 + (roadOffset % 80); y < canvas.height; y += 80) {
+      ctx.fillRect(0, Math.max(canvas.height * 0.22, y), canvas.width, 36);
     }
-
-    // Ground grass / shoulder
-    ctx.fillStyle = '#0a192f';
-    ctx.fillRect(0, canvas.height * 0.35, canvas.width, canvas.height * 0.65);
 
     // Road Dimensions
     const roadLeft = canvas.width * 0.18;
@@ -680,18 +668,19 @@
     const roadWidth = roadRight - roadLeft;
     const laneWidth = roadWidth / 3;
 
-    // Glowing Neon Asphalt Track
-    const roadGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-    roadGrad.addColorStop(0, '#0d182e');
-    roadGrad.addColorStop(1, '#112240');
+    // Realistic Charcoal Racing Asphalt Track
+    const roadGrad = ctx.createLinearGradient(roadLeft, 0, roadRight, 0);
+    roadGrad.addColorStop(0, '#27272a');
+    roadGrad.addColorStop(0.5, '#3f3f46');
+    roadGrad.addColorStop(1, '#27272a');
     ctx.fillStyle = roadGrad;
     ctx.fillRect(roadLeft, 0, roadWidth, canvas.height);
 
-    // Kerbs (Neon Blue & Red Stripes)
-    const kerbWidth = 14;
+    // Authentic Red & White Formula 1 Kerbs
+    const kerbWidth = 16;
     for (let y = -60 + roadOffset; y < canvas.height; y += 40) {
       const isRed = Math.floor((y - roadOffset) / 40) % 2 === 0;
-      ctx.fillStyle = isRed ? '#ef4444' : '#38bdf8';
+      ctx.fillStyle = isRed ? '#dc2626' : '#ffffff';
       ctx.fillRect(roadLeft - kerbWidth, y, kerbWidth, 40);
       ctx.fillRect(roadRight, y, kerbWidth, 40);
     }
@@ -700,7 +689,7 @@
     skidMarks.forEach(sm => {
       ctx.save();
       ctx.globalAlpha = Math.max(0, sm.alpha);
-      ctx.strokeStyle = '#070d1a';
+      ctx.strokeStyle = '#18181b';
       ctx.lineWidth = 6;
       ctx.lineCap = 'round';
       ctx.beginPath();
@@ -710,9 +699,9 @@
       ctx.restore();
     });
 
-    // Dashed Neon Lane Dividers
-    ctx.strokeStyle = '#38bdf8';
-    ctx.lineWidth = 3.5;
+    // Crisp White Dashed Lane Dividers
+    ctx.strokeStyle = '#f8fafc';
+    ctx.lineWidth = 4;
     ctx.setLineDash([30, 25]);
     ctx.lineDashOffset = -roadOffset;
 
@@ -732,18 +721,18 @@
       const lx = roadLeft + laneWidth * i;
       const isActiveLane = (i === currentLane);
       ctx.save();
-      ctx.fillStyle = isActiveLane ? 'rgba(56, 189, 248, 0.18)' : 'rgba(255, 255, 255, 0.03)';
+      ctx.fillStyle = isActiveLane ? 'rgba(250, 204, 21, 0.22)' : 'rgba(255, 255, 255, 0.06)';
       ctx.fillRect(lx + 6, canvas.height - 180, laneWidth - 12, 80);
-      
-      ctx.fillStyle = isActiveLane ? '#38bdf8' : 'rgba(255, 255, 255, 0.4)';
-      ctx.font = `900 22px 'Fredoka', cursive, sans-serif`;
+
+      ctx.fillStyle = isActiveLane ? '#facc15' : 'rgba(255, 255, 255, 0.65)';
+      ctx.font = "900 24px 'Fredoka', cursive, sans-serif";
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(LANES_LABELS[i], lx + laneWidth / 2, canvas.height - 140);
       ctx.restore();
     }
 
-    // 3. Overhead Comparison Gate Archway
+        // 3. Overhead Comparison Gate Archway
     const gateY = canvas.height - gateDistance;
     if (gateY > -140 && gateY < canvas.height + 60) {
       const scale = Math.max(0.45, Math.min(1.0, (gateY + 120) / (canvas.height * 0.55)));
